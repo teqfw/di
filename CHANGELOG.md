@@ -1,5 +1,11 @@
 # Changelog
 
+
+## 2.12.2 - 2026-11-30
+
+- Align package documentation, local TeqFW icon, metadata, and Agent Skill discovery with the shared platform identity.
+- Correct the namespace-based getting-started example and retain detailed guidance in the bundled skill.
+
 ## 2.12.1 - 2026-11-17 - Host-local package discovery
 
 * Discover the host and installed TeqFW packages in its immediate `node_modules`,

@@ -1,6 +1,6 @@
 {
   "name": "@teqfw/di",
-  "version": "2.12.1",
+  "version": "2.12.2",
   "description": "Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.",
   "keywords": [
     "dependency identifiers",

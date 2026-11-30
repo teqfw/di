@@ -9,7 +9,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 
 
 test('declares the supported package metadata and export surface', async () => {
     assert.equal(manifest.name, '@teqfw/di');
-    assert.equal(manifest.description, 'Deterministic dependency-resolution container for native JavaScript ES modules.');
+    assert.equal(manifest.description, 'Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.');
     assert.deepEqual([...manifest.keywords].sort(), [
         'dependency identifiers',
         'dependency injection',
@@ -18,16 +18,17 @@ test('declares the supported package metadata and export surface', async () => {
         'esm',
         'javascript',
         'late binding',
+        'modular monolith',
         'namespace',
         'runtime linking',
         'teqfw',
+        'tequila framework',
     ]);
-    assert.deepEqual(manifest.authors, [{
+    assert.deepEqual(manifest.author, {
         name: 'Alex Gusev',
         email: 'alex@flancer64.com',
-        url: 'https://github.com/flancer64',
-    }]);
-    assert.equal(manifest.author, undefined);
+        url: 'https://wiredgeese.com/',
+    });
     assert.equal(manifest.license, 'Apache-2.0');
     assert.equal(manifest.type, 'module');
     assert.equal(manifest.types, 'types.d.ts');
