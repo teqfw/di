@@ -80,7 +80,7 @@ composition-policy surface.
 | Consumer task | Read |
 | --- | --- |
 | Decide whether the package fits; preserve module and runtime boundaries | [Concepts](references/concepts.md) |
-| Create configuration, queue public or Provider entries, introspect them, use test mode, or diagnose failure | [Container](references/container.md) |
+| Create configuration, queue public or Provider entries, introspect them, use test mode, or diagnose failure | [Container](references/container.md), [Container contract details](references/readme-contracts.md) |
 | Write eager or deferred `__deps__`, construct Dependency Identifiers, or select a Lifestyle | [Usage](references/usage.md), [Dependency Identifiers](references/dependency-id.md) |
 | Configure substitutions, Preprocessors, Postprocessors, Wrappers, or final-value protection | [Extensions](references/extensions.md) |
 | Use Node.js package metadata and namespace utilities | [Usage](references/usage.md), [Concepts](references/concepts.md) |

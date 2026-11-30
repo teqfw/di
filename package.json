@@ -3,6 +3,10 @@
   "version": "2.12.2",
   "description": "Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.",
   "keywords": [
+    "teqfw",
+    "tequila-framework",
+    "modular-applications",
+    "agent-skills",
     "dependency identifiers",
     "dependency injection",
     "dependency resolution",
@@ -12,8 +16,6 @@
     "late binding",
     "namespace",
     "runtime linking",
-    "teqfw",
-    "tequila framework",
     "modular monolith"
   ],
   "homepage": "https://github.com/teqfw/di#readme",

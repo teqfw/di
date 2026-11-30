@@ -11,6 +11,7 @@ test('declares the supported package metadata and export surface', async () => {
     assert.equal(manifest.name, '@teqfw/di');
     assert.equal(manifest.description, 'Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.');
     assert.deepEqual([...manifest.keywords].sort(), [
+        'agent-skills',
         'dependency identifiers',
         'dependency injection',
         'dependency resolution',
@@ -19,10 +20,11 @@ test('declares the supported package metadata and export surface', async () => {
         'javascript',
         'late binding',
         'modular monolith',
+        'modular-applications',
         'namespace',
         'runtime linking',
         'teqfw',
-        'tequila framework',
+        'tequila-framework',
     ]);
     assert.deepEqual(manifest.author, {
         name: 'Alex Gusev',
