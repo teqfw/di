@@ -67,7 +67,7 @@ const container = new Container({
   namespaces: [{prefix: "App_", target: path.join(hostDir, "src/App"), defaultExt: ".mjs"}],
 });
 
-const app = await container.get("App$");
+const app = await container.get("App_Main$");
 await app.start();
 const command = await container.get("App_Command_Selected$");
 await command.run();
@@ -107,7 +107,7 @@ const container = new Container({
   namespaces: mappings.map(({prefix, dirAbs, ext}) => ({prefix, target: dirAbs, defaultExt: ext})),
 });
 
-const app = await container.get("App$");
+const app = await container.get("App_Main$");
 ```
 
 A package publishes mappings in the canonical array at
@@ -134,7 +134,7 @@ const container = new Container({
   namespaces: [{prefix: "App_", target: "https://cdn.example.com/app", defaultExt: ".mjs"}],
 });
 
-const app = await container.get("App$");
+const app = await container.get("App_Main$");
 ```
 
 This does not make Node addresses browser-compatible. Do not pull Node registry
@@ -151,7 +151,7 @@ const container = new Container({
 container.enableTestMode();
 container.register("App_Data_Repository$", mockRepository);
 
-const app = await container.get("App$");
+const app = await container.get("App_Main$");
 ```
 
 Enable test mode and register substitutions before the first `get()`. A value
@@ -161,3 +161,12 @@ preprocessing policy to each registered specifier, then lookup uses its
 effective dependency identity. A canonicalization failure fails preparation;
 the returned substitution otherwise still passes through the applicable output
 boundary.
+
+## Updating from 2.11
+
+Pass mappings and policy producers to `new Container(config)` instead of the
+removed configuration builders. Import Namespace Registry from
+`@teqfw/di/node/registry/namespace` and move package namespace declarations to
+the `teqfw.fw.di.namespaces` array; the old source import and
+`teqfw.namespaces` fallback have been removed. Account for FIFO entry ordering
+and shallow freezing of final objects and functions delivered by Container.

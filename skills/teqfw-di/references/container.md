@@ -12,7 +12,7 @@ const container = new Container({
   postprocessors: ["App_Policy_Postprocessor$"],
 });
 
-const app = await container.get("App$");
+const app = await container.get("App_Main$");
 ```
 
 The first `get()` locks configuration, materializes policy producers under

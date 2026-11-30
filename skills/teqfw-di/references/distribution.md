@@ -16,3 +16,6 @@ ln -s ../../node_modules/@teqfw/di/skills/teqfw-di .agents/skills/teqfw-di
 ```
 
 Preserve host-project instructions and cognitive context as the authority for application intent and architecture.
+
+A globally installed skill is another discovery option; a local mount keeps the
+guidance aligned with the installed package version.

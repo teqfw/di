@@ -66,21 +66,21 @@ test('publishes the teqfw-di Agent Skill consumer contract', () => {
         /deadlock/i,
         /mandatory[^.\n]{0,100}(?:freeze|hardening)|(?:freeze|hardening)[^.\n]{0,100}mandatory/i,
         /__Class/,
+        /introspection: true/,
+        /getIntrospection\(\)/,
     ]) {
         assert.match(allConsumerDocumentation, concept, 'Consumer documentation must preserve the declared contract concept.');
     }
 
     const readme = fs.readFileSync(path.join(rootDir, 'README.md'), 'utf8');
     for (const requiredText of [
-        'const app = await container.get("App$");',
+        'const app = await container.get("App_Main$");',
         'new Container({',
         '__deps__',
         'node:fs',
         'npm:@scope/package',
-        '`teq:` is not a supported serialized',
+        '`teq:` is invalid',
         '`$$$` explicitly',
-        'introspection: true',
-        'getIntrospection()',
     ]) {
         assert.ok(readme.includes(requiredText), 'README must state ' + requiredText + '.');
     }
