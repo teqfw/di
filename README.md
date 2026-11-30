@@ -112,7 +112,7 @@ guidance; deployed applications do not require an agent to run.
 [TeqFW website](https://teqfw.com/) · [TeqFW packages](https://github.com/teqfw) ·
 [ADSM](https://leanpub.com/adsm-en) ·
 [Platform Agent Skill on npm](https://www.npmjs.com/package/@flancer32/skill-teqfw-platform) ·
-[Alex Gusev](https://github.com/flancer64)
+[Alex Gusev](https://wiredgeese.com/) · [GitHub](https://github.com/flancer64)
 
 ## License
 
