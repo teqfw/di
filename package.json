@@ -3,9 +3,6 @@
   "version": "2.12.2",
   "description": "Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.",
   "keywords": [
-    "teqfw",
-    "tequila-framework",
-    "modular-applications",
     "agent-skills",
     "dependency identifiers",
     "dependency injection",
@@ -14,19 +11,16 @@
     "esm",
     "javascript",
     "late binding",
+    "modular monolith",
+    "modular-applications",
     "namespace",
     "runtime linking",
-    "modular monolith"
+    "teqfw",
+    "tequila-framework"
   ],
   "homepage": "https://github.com/teqfw/di#readme",
   "bugs": {
     "url": "https://github.com/teqfw/di/issues"
-  },
-  "license": "Apache-2.0",
-  "author": {
-    "name": "Alex Gusev",
-    "email": "alex@flancer64.com",
-    "url": "https://wiredgeese.com/"
   },
   "repository": {
     "type": "git",
@@ -36,18 +30,13 @@
     "type": "individual",
     "url": "https://github.com/sponsors/teqfw"
   },
+  "license": "Apache-2.0",
+  "author": {
+    "email": "alex@flancer64.com",
+    "name": "Alex Gusev",
+    "url": "https://wiredgeese.com/"
+  },
   "type": "module",
-  "files": [
-    "CHANGELOG.md",
-    "LICENSE",
-    "README.md",
-    "dist/",
-    "jsconfig.json",
-    "skills/",
-    "src/",
-    "types.d.ts"
-  ],
-  "types": "types.d.ts",
   "exports": {
     ".": {
       "types": "./types.d.ts",
@@ -61,6 +50,17 @@
     "./node/registry/namespace": "./src/Node/Registry/Namespace.mjs",
     "./node/registry/package": "./src/Node/Registry/Package.mjs"
   },
+  "types": "types.d.ts",
+  "files": [
+    "CHANGELOG.md",
+    "dist/",
+    "jsconfig.json",
+    "LICENSE",
+    "README.md",
+    "skills/",
+    "src/",
+    "types.d.ts"
+  ],
   "scripts": {
     "rollup": "rollup -c",
     "test": "npm run test:unit && npm run test:integration && npm run test:package",
