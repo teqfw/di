@@ -152,6 +152,23 @@ ordering constraints. Final-value hardening is shallow. See the skill's
 [Container contract details](skills/teqfw-di/references/readme-contracts.md) and
 [Container reference](skills/teqfw-di/references/container.md) before integrating.
 
+## Chromium MV3 verification
+
+The optional browser check loads an unpacked MV3 extension in Playwright-managed
+Chromium and runs assertions inside its module ServiceWorker. It builds the
+browser distribution first; ordinary `npm test` does not require a browser.
+
+```sh
+npm install
+npx playwright install chromium
+npm run test:chrome
+```
+
+On Linux, Playwright's browser system dependencies must also be installed; CI
+uses `npx playwright install --with-deps chromium`. The fixture copies the
+built `dist/esm.js` unchanged into a temporary extension and uses native static
+imports. It does not test the PDE extension.
+
 ## Part of Tequila Framework
 
 Tequila Framework (TeqFW) is an open-source JavaScript platform for building and

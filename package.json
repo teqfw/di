@@ -67,12 +67,14 @@
     "test:integration": "find test/integration -name '*.test.mjs' -print0 | xargs -0 node --test",
     "test:package": "find test/package -name '*.test.mjs' -print0 | xargs -0 node --test",
     "test:unit": "find test/unit -name '*.test.mjs' -print0 | xargs -0 node --test",
-    "typecheck": "tsc -p jsconfig.json"
+    "typecheck": "tsc -p jsconfig.json",
+    "test:chrome": "npm run rollup && node --test test/chrome/mv3.test.mjs"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "latest",
     "@rollup/plugin-terser": "latest",
     "@types/node": "latest",
+    "playwright": "^1.66.1",
     "rollup": "latest",
     "typescript": "latest"
   },
