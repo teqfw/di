@@ -1,6 +1,6 @@
 {
   "name": "@teqfw/di",
-  "version": "2.12.2",
+  "version": "2.13.0",
   "description": "Deterministic dependency-resolution container for native JavaScript ES modules and TeqFW applications.",
   "keywords": [
     "agent-skills",

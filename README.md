@@ -128,8 +128,9 @@ const container = new Container(config, {modules});
 container.get("App_Main$").then(app => console.log(app.text));
 ```
 
-The example is designed for an MV3 module ServiceWorker; actual Chrome
-integration is validated separately by the host project.
+The package verifies static module loading in a real Chromium MV3 module
+ServiceWorker, as described below. Host-specific integration, including the
+PDE extension, requires separate validation.
 
 ## Agent Skill
 

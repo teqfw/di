@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.13.0 - 2026-12-23 - Static module loading
+
+* Allow a host to provide statically imported ES module namespaces through
+  `new Container(config, {modules})`, separately from the JSON-safe DTO.
+  The constructor snapshots exact routed keys; a missing entry fails without
+  dynamic fallback. Omitting the map preserves dynamic loading.
+* Preserve normal runtime dependency composition, policy preparation,
+  lifestyles, hardening, introspection and lifecycle in both loading modes.
+* Verify the public browser distribution in a real Chromium MV3 module
+  ServiceWorker using a separate `npm run test:chrome` command and CI job.
+* Update the public types, usage documentation, MV3 example and bundled
+  version-matched Agent Skill.
+
 
 ## 2.12.2 - 2026-11-30
 
