@@ -37,6 +37,9 @@ declare global {
     logging?: boolean,
     introspection?: boolean,
   }>;
+  type TeqFw_Di_Container_LoadingOptions = Readonly<{
+    modules?: ReadonlyMap<string, object>,
+  }>;
   type TeqFw_Di_Parser_Declaration = Readonly<{
     specifier: string,
     depId: TeqFw_Di_Dto_DepId,

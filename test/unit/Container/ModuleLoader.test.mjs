@@ -34,4 +34,16 @@ describe('TeqFw_Di_Container_ModuleLoader', () => {
         await assert.rejects(failing.load({specifier: 'bad'}), (error) => error === failure);
         assert.equal(failCalls, 2);
     });
+
+    it('uses exact static registry keys and never falls back to import', async () => {
+        const namespace = {value: 1};
+        let calls = 0;
+        const loader = new TeqFw_Di_Container_ModuleLoader({
+            modules: new Map([['/app/Service.mjs', namespace]]),
+            importFn: async () => { calls += 1; return {}; },
+        });
+        assert.strictEqual(await loader.load({specifier: '/app/Service.mjs'}), namespace);
+        await assert.rejects(loader.load({specifier: '/app/../app/Service.mjs'}), /Module not found in static registry.*\/app\/\.\.\/app\/Service\.mjs/);
+        assert.equal(calls, 0);
+    });
 });

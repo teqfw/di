@@ -9,6 +9,9 @@ import vm from 'node:vm';
 import {rollup} from 'rollup';
 
 import rollupConfig from '../../rollup.config.js';
+import * as GraphRoot from '../integration/fixture/GraphRoot.mjs';
+import * as Child from '../integration/fixture/Child.mjs';
+import * as Leaf from '../integration/fixture/Leaf.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -83,4 +86,17 @@ test('browser UMD distribution exposes Container as its global constructor', asy
     vm.runInContext(source, context);
 
     assert.equal(typeof context.TeqFw_Di_Container, 'function');
+});
+
+test('browser ESM distribution resolves supplied static namespaces', async () => {
+    const {default: Container} = await import(pathToFileURL(path.join(rootDir, 'dist', 'esm.js')).href);
+    const modules = new Map(/** @type {Array<[string, object]>} */ ([
+        ['/static/GraphRoot.mjs', GraphRoot],
+        ['/static/Child.mjs', Child],
+        ['/static/Leaf.mjs', Leaf],
+    ]));
+    const container = new Container({namespaces: [{prefix: 'Fx_', target: '/static', defaultExt: '.mjs'}]}, {modules});
+    const result = await container.get('Fx_GraphRoot$');
+    assert.strictEqual(result.child.leaf, Leaf);
+    await assert.rejects(container.get('Fx_Missing$'), /Module not found in static registry.*Missing\.mjs/);
 });

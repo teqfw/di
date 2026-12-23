@@ -36,8 +36,11 @@ import {buildDependencyKey} from './Internal/DependencyKey.mjs';
 export default class TeqFw_Di_Container {
     /**
      * @param {TeqFw_Di_Container_ConfigInput} [data]
+     * @param {TeqFw_Di_Container_LoadingOptions} [loading]
      */
-    constructor(data = {}) {
+    constructor(data = {}, loading = {}) {
+        /** @type {ReadonlyMap<string, object>|undefined} */
+        const modules = loading.modules === undefined ? undefined : new Map(loading.modules);
         /** @type {TeqFw_Di_Container_State} */
         let state = 'Configuring';
         /** @type {Map<string, unknown>} */
@@ -181,7 +184,7 @@ export default class TeqFw_Di_Container {
             logger.log('Container.configuration: materializing declared policy.');
             const moduleRouterConfig = moduleRouterConfigFactory.create({namespaces: [...config.namespaces]});
             const moduleRouter = new TeqFw_Di_Container_ModuleRouter({config: moduleRouterConfig, logger});
-            const moduleLoader = new TeqFw_Di_Container_ModuleLoader({logger});
+            const moduleLoader = new TeqFw_Di_Container_ModuleLoader({logger, modules});
             const lifecycle = new TeqFw_Di_Container_Lifecycle(logger);
             await configureContainer({config, canonicalizer, moduleRouter, moduleLoader, producer, wrapper, hardener, postprocessor, logger, enqueue: requestEntry});
             finalizeTestSubstitutions();

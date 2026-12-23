@@ -31,7 +31,7 @@ Create `src/App/Main.mjs` and `src/App/Message.mjs`:
 
 ```js
 // src/App/Main.mjs
-export const __deps__ = {default: {message: "App_Message$"}};
+export const __deps__ = {message: "App_Message$"};
 export default function Main({message}) {
   return {run: () => message.text};
 }
@@ -61,6 +61,75 @@ The host supplies a JSON-safe configuration DTO to `new Container(config)`,
 including namespace mappings and, when needed, ordered policy-producer
 identifiers. This is the composition-policy surface. A mapping locates modules:
 Node.js can use a filesystem root, while browser hosts can use a URL root.
+
+A Teq address is unprefixed; `node:fs` and `npm:@scope/package` select
+Node and npm addressing, while `teq:` is invalid. `$` selects Singleton, `$$`
+selects Transient, and `$$$` explicitly selects Direct.
+
+## Statically imported modules
+
+When dynamic import is unavailable, the host may provide statically imported
+ES module namespaces separately from the JSON-safe configuration DTO:
+
+```js
+import Container from "@teqfw/di";
+import * as Main from "./src/App/Main.mjs";
+import * as Message from "./src/App/Message.mjs";
+
+const config = {namespaces: [{prefix: "App_", target: "/app", defaultExt: ".mjs"}]};
+const modules = new Map([["/app/Main.mjs", Main], ["/app/Message.mjs", Message]]);
+const container = new Container(config, {modules});
+const app = await container.get("App_Main$");
+```
+
+The map keys are the exact specifiers produced by routing, not necessarily the
+literal static import strings. The constructor snapshots entries and retains
+namespace references. A supplied map, including an empty one, is static-only:
+a missing key rejects with its specifier and never falls back to dynamic import.
+Omitting `modules` retains the existing dynamic loading behavior. The same
+loader supplies configured policy producers and ordinary dependencies. Runtime
+modules continue to declare `__deps__`; their dependency graph is separate from
+the host's static import graph.
+
+### Minimal MV3 module ServiceWorker
+
+For an extension directory, copy the built browser ESM bundle `dist/esm.js` to
+`di.js`, and place these files alongside it. Build the package first with
+`npm run rollup` when working from source. `manifest.json`:
+
+```json
+{"manifest_version": 3, "name": "DI static modules example", "version": "1.0.0",
+ "background": {"service_worker": "worker.js", "type": "module"}}
+```
+
+`Message.mjs`:
+
+```js
+export default function Message() { return {text: "Hello from a worker"}; }
+```
+
+`Main.mjs`:
+
+```js
+export const __deps__ = {message: "App_Message$"};
+export default function Main({message}) { return {text: message.text}; }
+```
+
+`worker.js`:
+
+```js
+import Container from "./di.js";
+import * as Main from "./Main.mjs";
+import * as Message from "./Message.mjs";
+
+const config = {namespaces: [{prefix: "App_", target: "/app", defaultExt: ".mjs"}]};
+const modules = new Map([["/app/Main.mjs", Main], ["/app/Message.mjs", Message]]);
+const container = new Container(config, {modules});
+container.get("App_Main$").then(app => console.log(app.text));
+```
+
+The example is designed for an MV3 module ServiceWorker; actual Chrome
+integration is validated separately by the host project.
 
 ## Agent Skill
 

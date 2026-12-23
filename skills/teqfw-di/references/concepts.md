@@ -3,7 +3,7 @@
 `@teqfw/di` resolves native ESM dependencies deterministically. An Application
 Module declares a Dependency Identifier in `__deps__`; the host Composition Root
 configures policy; the Container resolves the graph; the JavaScript runtime
-loads ES modules through native `import()`.
+loads ES modules through native `import()` by default, or accepts host-supplied statically imported namespaces.
 
 ```text
 Application Module → __deps__ → Dependency Identifier

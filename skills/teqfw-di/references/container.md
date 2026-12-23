@@ -97,3 +97,7 @@ entry snapshot; an entry-resolution failure is retained with its provenance.
 Each executed Provider request has its own entry snapshot. Provider creation
 is observed in its originating entry without a resolved target node or a
 fabricated cross-entry graph edge.
+
+## Statically imported modules
+
+Use `new Container(config, {modules})` with a `ReadonlyMap` of exact routed Module Specifier strings to native module namespace objects to select static-only loading. The constructor snapshots entries and retains namespace references, so later map mutations have no effect and native live bindings remain live. Teq routes use the configured mapping; Node and npm use their existing routes. No further normalization occurs. Missing keys, including in an empty map, fail with the specifier and never fall back to dynamic `import()`. Omit `modules` for existing dynamic loading. The same loader supplies policy producers and ordinary dependencies. This runtime infrastructure is separate from the JSON-safe DTO and test substitutions; `__deps__`, lifestyles, policy, hardening, introspection, and lifecycle are unchanged.
